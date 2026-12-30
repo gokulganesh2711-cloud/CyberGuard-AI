@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard AI – Phishing & Scam Detection</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3L5 10.5v11C5 32.2 12.6 41.3 22 44c9.4-2.7 17-11.8 17-22.5v-11L22 3z" fill="url(#sg)"/>
+        <path d="M15 22l5 5 9-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="sg" x1="5" y1="3" x2="39" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6366f1"/>
+            <stop offset="0.5" stop-color="#3b82f6"/>
+            <stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand-name-wrap">
+      <span class="brand-text">CyberGuard</span>
+      <span class="brand-ai-pill">AI</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="index.html"           class="nav-link active">🏠 Home</a>
+    <a href="url-detection.html"   class="nav-link">🔗 URL Detection</a>
+    <a href="scam-detection.html"  class="nav-link">💬 Scam Detection</a>
+    <a href="call-detection.html"  class="nav-link">📞 Call Detection</a>
+    <a href="community.html"       class="nav-link">👥 Community Feed</a>
+    <a href="#"                    class="nav-link" onclick="showSection('dashboard')">📊 Dashboard</a>
+    <a href="#"                    class="nav-link" onclick="showSection('admin')">🔐 Admin</a>
+  </div>
+  <div class="nav-right">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      AI Engine Active
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+
+    <!-- BIG CREATIVE BRAND NAME -->
+    <div class="big-brand">
+      <div class="big-brand-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4L7 15v16C7 47 17.6 59.2 32 63c14.4-3.8 25-16 25-32V15L32 4z" fill="url(#bigShield)"/>
+          <path d="M22 32l7 7L42 26" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="bigShield" x1="7" y1="4" x2="57" y2="63" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/>
+              <stop offset="0.4" stop-color="#3b82f6"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="big-brand-text-wrap">
+        <h1 class="big-brand-title">
+          <span class="word-cyber">Cyber</span><span class="word-guard">Guard</span>
+        </h1>
+        <div class="big-brand-subtitle-row">
+          <span class="big-ai-badge">AI</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero-desc">
+      The most advanced AI-powered platform to detect <strong>phishing URLs</strong>,
+      <strong>malicious websites</strong>, and <strong>scam messages</strong> — in under a second.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <strong>99.2%</strong><span>Detection Accuracy</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <strong>2.4M+</strong><span>Threats Stopped</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <strong>&lt; 1s</strong><span>Analysis Time</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <strong>50K+</strong><span>Daily Users</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ DETECT ═══════════════════════════ -->
+<section class="section" id="detect">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Smart Detection</div>
+      <h2>Choose Your Detection Mode</h2>
+      <p>Select a mode below, paste your content, and let the AI do the rest</p>
+    </div>
+
+    <!-- Mode Cards — redirect to dedicated pages -->
+    <div class="mode-selector">
+      <a class="mode-btn" href="url-detection.html">
+        <div class="mode-btn-glow"></div>
+        <div class="mode-icon-wrap url-icon">🔗</div>
+        <div class="mode-info">
+          <span class="mode-label">URL Detection</span>
+          <span class="mode-desc">Analyze suspicious links &amp; phishing URLs</span>
+        </div>
+        <div class="mode-arrow">→</div>
+      </a>
+      <a class="mode-btn" href="scam-detection.html">
+        <div class="mode-btn-glow scam-glow"></div>
+        <div class="mode-icon-wrap scam-icon">💬</div>
+        <div class="mode-info">
+          <span class="mode-label">Scam Message / Email</span>
+          <span class="mode-desc">Analyze texts, SMS &amp; emails for scam patterns</span>
+        </div>
+        <div class="mode-arrow">→</div>
+      </a>
+      <a class="mode-btn" href="call-detection.html">
+        <div class="mode-btn-glow call-glow"></div>
+        <div class="mode-icon-wrap call-icon">📞</div>
+        <div class="mode-info">
+          <span class="mode-label">Call Recording Detection</span>
+          <span class="mode-desc">Analyze recorded calls &amp; transcripts for vishing scams</span>
+        </div>
+        <div class="mode-arrow">→</div>
+      </a>
+    </div>
+
+    <!-- How it works -->
+    <div class="how-it-works">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <div class="how-text"><strong>Choose a mode</strong><span>URL, Message, or Call</span></div>
+      </div>
+      <div class="how-arrow">→</div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <div class="how-text"><strong>Upload or paste</strong><span>Link, SMS, or Recording</span></div>
+      </div>
+      <div class="how-arrow">→</div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <div class="how-text"><strong>Get instant results</strong><span>Risk score &amp; full report</span></div>
+      </div>
+    </div>
+
+    <!-- Community Feed shortcut -->
+    <a href="community.html" class="comm-shortcut-card">
+      <div class="comm-sc-left">
+        <span class="comm-sc-icon">👥</span>
+        <div>
+          <strong>Community Threat Feed</strong>
+          <span>Browse URLs &amp; messages already reported by other users</span>
+        </div>
+      </div>
+      <span class="comm-sc-arrow">→ View Feed</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ DASHBOARD ═══════════════════════════ -->
+<section class="section hidden" id="dashboard">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Live Intelligence</div>
+      <h2>📈 Threat Dashboard</h2>
+      <p>Real-time threat analytics and community intelligence</p>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat-card danger-card">
+        <div class="dash-stat-icon">🔴</div>
+        <div><strong id="dash-high">124</strong><span>High Risk</span></div>
+      </div>
+      <div class="dash-stat-card warn-card">
+        <div class="dash-stat-icon">🟡</div>
+        <div><strong id="dash-sus">278</strong><span>Suspicious</span></div>
+      </div>
+      <div class="dash-stat-card safe-stat-card">
+        <div class="dash-stat-icon">🟢</div>
+        <div><strong id="dash-safe">1,842</strong><span>Legitimate</span></div>
+      </div>
+      <div class="dash-stat-card info-card">
+        <div class="dash-stat-icon">📬</div>
+        <div><strong id="dash-reports">47</strong><span>Community Reports</span></div>
+      </div>
+    </div>
+
+    <div class="dash-charts">
+      <div class="dash-chart-card">
+        <div class="card-label">Threat Distribution (30 Days)</div>
+        <canvas id="dashPieChart" height="250"></canvas>
+      </div>
+      <div class="dash-chart-card wide">
+        <div class="card-label">Detections Over Time</div>
+        <canvas id="dashLineChart" height="250"></canvas>
+      </div>
+    </div>
+
+    <div class="dash-chart-card" style="margin-top:1.5rem">
+      <div class="card-label">Recent Analyses</div>
+      <table class="recent-table" id="recent-table">
+        <thead>
+          <tr>
+            <th>Type</th><th>Content</th><th>Risk Score</th><th>Classification</th><th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="recent-tbody">
+          <tr><td colspan="5" class="empty-row">No analyses yet. Run a detection to see results here.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ COMMUNITY ═══════════════════════════ -->
+<section class="section hidden" id="community">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Crowd Intelligence</div>
+      <h2>👥 Community Reports</h2>
+      <p>Crowd-sourced threat intelligence from users like you</p>
+    </div>
+
+    <div class="two-col-layout">
+      <div class="card community-form-card">
+        <h3>🚨 Submit a Report</h3>
+        <div class="form-group">
+          <label>Report Type</label>
+          <select id="report-type" class="form-control">
+            <option value="url">🔗 Suspicious URL</option>
+            <option value="sms">📱 Scam SMS</option>
+            <option value="email">📧 Phishing Email</option>
+            <option value="other">📋 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Content / URL</label>
+          <textarea id="report-content" class="form-control" rows="4" placeholder="Paste the suspicious content here..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Additional Details <span style="color:var(--muted-text);font-weight:400">(optional)</span></label>
+          <input type="text" id="report-detail" class="form-control" placeholder="e.g. Received via WhatsApp, impersonates SBI Bank…"/>
+        </div>
+        <button class="btn-analyze" onclick="submitReport()" style="width:100%;justify-content:center">🚀 Submit Report</button>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:1rem;font-weight:700;color:var(--text)">Recent Community Reports</h3>
+        <div id="community-reports-wrap">
+          <p class="empty-msg">No community reports yet. Be the first to report a threat!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ADMIN ═══════════════════════════ -->
+<section class="section hidden" id="admin">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Administrator</div>
+      <h2>🔐 Admin Verification Panel</h2>
+      <p>Review, verify, and manage community-reported threats</p>
+    </div>
+
+    <div class="admin-login card" id="admin-login">
+      <div class="admin-lock">🔒</div>
+      <h3>Secure Admin Access</h3>
+      <div class="form-group" style="max-width:320px;margin:1.25rem auto 0">
+        <input type="password" id="admin-pass" class="form-control" placeholder="Enter admin password" />
+      </div>
+      <button class="btn-analyze" style="margin-top:1rem" onclick="adminLogin()">🔓 Login to Admin Panel</button>
+      <p class="admin-hint">Demo password: <code>admin123</code></p>
+    </div>
+
+    <div class="admin-panel hidden" id="admin-panel">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="adminTab('pending')">⏳ Pending Review</button>
+        <button class="admin-tab" onclick="adminTab('verified')">🚨 Verified Threats</button>
+        <button class="admin-tab" onclick="adminTab('dismissed')">✅ Dismissed</button>
+      </div>
+      <div id="admin-content" class="card" style="min-height:120px">
+        <p class="empty-msg">No pending reports to review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg viewBox="0 0 36 36" fill="none" width="32" height="32">
+          <path d="M18 3L4 9v9c0 8.28 5.93 16.02 14 18 8.07-1.98 14-9.72 14-18V9L18 3z" fill="url(#fg)"/>
+          <path d="M13 18l3.5 3.5L23 14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="fg" x1="4" y1="3" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/><stop offset="1" stop-color="#3b82f6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="footer-brand-name">CyberGuard <span class="brand-ai-footer">AI</span></span>
+      </div>
+      <p>AI-powered cybersecurity intelligence for everyone.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      <a href="#">API Docs</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CyberGuard AI. All rights reserved.</span>
+    <span>Built with ❤️ &amp; AI</span>
+  </div>
+</footer>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

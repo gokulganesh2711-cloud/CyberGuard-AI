@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Threat Feed — CyberGuard AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="community.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" class="back-btn">← Back</a>
+    <div class="nav-divider"></div>
+    <div class="brand-icon">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3L5 10.5v11C5 32.2 12.6 41.3 22 44c9.4-2.7 17-11.8 17-22.5v-11L22 3z" fill="url(#sgc)"/>
+        <path d="M15 22l5 5 9-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="sgc" x1="5" y1="3" x2="39" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6366f1"/><stop offset="0.5" stop-color="#3b82f6"/><stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand-name-wrap">
+      <span class="brand-text">CyberGuard</span>
+      <span class="brand-ai-pill">AI</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">🏠 Home</a>
+    <a href="url-detection.html" class="nav-link">🔗 URL Detection</a>
+    <a href="scam-detection.html" class="nav-link">💬 Scam Detection</a>
+    <a href="call-detection.html" class="nav-link">📞 Call Detection</a>
+    <a href="community.html" class="nav-link active">👥 Community Feed</a>
+  </div>
+  <div class="nav-right">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      Live Feed
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="comm-hero">
+  <div class="comm-hero-bg"></div>
+  <div class="comm-hero-content">
+    <div class="comm-hero-icon">👥</div>
+    <h1 class="comm-hero-title">Community <span class="comm-gradient">Threat Feed</span></h1>
+    <p class="comm-hero-sub">Real threats reported by real users. Browse, search, upvote, and add your own reports to help protect everyone.</p>
+    <!-- Live stats bar -->
+    <div class="live-stats-bar" id="live-stats-bar">
+      <div class="live-stat">
+        <strong id="stat-total">–</strong><span>Total Reports</span>
+      </div>
+      <div class="live-stat-divider"></div>
+      <div class="live-stat danger-stat">
+        <strong id="stat-high">–</strong><span>High Risk</span>
+      </div>
+      <div class="live-stat-divider"></div>
+      <div class="live-stat warn-stat">
+        <strong id="stat-warn">–</strong><span>Suspicious</span>
+      </div>
+      <div class="live-stat-divider"></div>
+      <div class="live-stat">
+        <strong id="stat-verified">–</strong><span>Verified</span>
+      </div>
+      <div class="live-stat-divider"></div>
+      <div class="live-stat">
+        <strong id="stat-votes">–</strong><span>Community Votes</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="comm-main">
+  <div class="container">
+    <div class="comm-layout">
+
+      <!-- LEFT: Feed -->
+      <div class="comm-feed-col">
+
+        <!-- Controls bar -->
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" class="search-input" placeholder="Search reports by URL, message, or keyword…" oninput="filterReports()" />
+            <button class="search-clear" onclick="clearSearch()" id="search-clear" style="display:none">✕</button>
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="filter-row">
+          <span class="filter-label">Filter:</span>
+          <button class="filter-pill active" data-filter="all"      onclick="setFilter('all')">All</button>
+          <button class="filter-pill"        data-filter="danger"   onclick="setFilter('danger')">🔴 High Risk</button>
+          <button class="filter-pill"        data-filter="warn"     onclick="setFilter('warn')">🟡 Suspicious</button>
+          <button class="filter-pill"        data-filter="url"      onclick="setFilter('url')">🔗 URLs</button>
+          <button class="filter-pill"        data-filter="sms"      onclick="setFilter('sms')">📱 SMS</button>
+          <button class="filter-pill"        data-filter="email"    onclick="setFilter('email')">📧 Emails</button>
+          <button class="filter-pill"        data-filter="call"     onclick="setFilter('call')">📞 Calls</button>
+          <button class="filter-pill"        data-filter="verified" onclick="setFilter('verified')">✅ Verified</button>
+        </div>
+
+        <!-- Sort -->
+        <div class="sort-row">
+          <span class="filter-label">Sort by:</span>
+          <button class="sort-btn active" data-sort="newest" onclick="setSort('newest')">🕐 Newest</button>
+          <button class="sort-btn"        data-sort="votes"  onclick="setSort('votes')">🔥 Most Voted</button>
+          <button class="sort-btn"        data-sort="score"  onclick="setSort('score')">⚠️ Risk Score</button>
+        </div>
+
+        <!-- Results count -->
+        <div class="results-count" id="results-count">Loading reports…</div>
+
+        <!-- Report cards -->
+        <div class="feed-list" id="feed-list">
+          <!-- populated by JS -->
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-feed hidden" id="empty-feed">
+          <div class="empty-icon">🔎</div>
+          <div class="empty-text">No reports match your filter.</div>
+          <button class="filter-pill active" onclick="resetFilters()">Clear Filters</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Submit + Info -->
+      <div class="comm-sidebar">
+
+        <!-- Submit Panel -->
+        <div class="sidebar-card submit-card">
+          <div class="submit-card-header">
+            <span class="submit-icon">🚨</span>
+            <div>
+              <h3>Report a Threat</h3>
+              <p>Spotted a scam? Share it with the community.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Type</label>
+            <select id="rpt-type" class="form-control">
+              <option value="url">🔗 Suspicious URL</option>
+              <option value="sms">📱 Scam SMS</option>
+              <option value="email">📧 Phishing Email</option>
+              <option value="chat">💬 Chat Message</option>
+              <option value="call">📞 Scam Call</option>
+              <option value="other">📋 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Content / URL <span class="req">*</span></label>
+            <textarea id="rpt-content" class="form-control" rows="4" placeholder="Paste the suspicious content here…"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Details <span class="opt">(optional)</span></label>
+            <input type="text" id="rpt-detail" class="form-control" placeholder="Where did you receive this? Any context…" />
+          </div>
+          <button class="btn-submit-report" onclick="submitCommunityReport()">
+            🚀 Submit Report
+          </button>
+        </div>
+
+        <!-- Info card -->
+        <div class="sidebar-card info-card">
+          <h4>ℹ️ About This Feed</h4>
+          <ul class="info-list">
+            <li>✅ Reports are visible to <strong>all users</strong></li>
+            <li>🗳️ Upvote reports you've also seen</li>
+            <li>🔍 Verified reports have been reviewed by admins</li>
+            <li>🔗 Reports submitted from the detection pages appear here instantly</li>
+            <li>🌐 Helps protect the entire community</li>
+          </ul>
+        </div>
+
+        <!-- Top reporters card -->
+        <div class="sidebar-card top-card">
+          <h4>🏆 Most Active Today</h4>
+          <div class="top-reporters" id="top-reporters">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+      </div><!-- /sidebar -->
+    </div>
+  </div>
+</main>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="reportStore.js"></script>
+<script>
+  let activeFilter = 'all';
+  let activeSort   = 'newest';
+  let searchQuery  = '';
+
+  const typeMap  = { url:'🔗 URL', sms:'📱 SMS', email:'📧 Email', chat:'💬 Chat', call:'📞 Call', other:'📋 Other' };
+  const typeColor= { url:'type-url', sms:'type-sms', email:'type-email', chat:'type-chat', call:'type-call', other:'type-other' };
+  const levelMap = { danger:'High Risk', warn:'Suspicious', safe:'Legitimate' };
+
+  /* ── Init ── */
+  document.addEventListener('DOMContentLoaded', () => {
+    renderFeed();
+    renderStats();
+    renderTopReporters();
+    // auto refresh every 30s for "live" feel
+    setInterval(() => { renderFeed(); renderStats(); }, 30000);
+  });
+
+  /* ── Render Stats ── */
+  function renderStats() {
+    const all = getAllReports();
+    document.getElementById('stat-total').textContent    = all.length;
+    document.getElementById('stat-high').textContent     = all.filter(r => r.level === 'danger').length;
+    document.getElementById('stat-warn').textContent     = all.filter(r => r.level === 'warn').length;
+    document.getElementById('stat-verified').textContent = all.filter(r => r.verified).length;
+    document.getElementById('stat-votes').textContent    = all.reduce((s,r) => s + (r.votes||0), 0);
+  }
+
+  /* ── Filter / Sort / Search ── */
+  function setFilter(f) {
+    activeFilter = f;
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.dataset.filter === f));
+    renderFeed();
+  }
+  function setSort(s) {
+    activeSort = s;
+    document.querySelectorAll('.sort-btn').forEach(b => b.classList.toggle('active', b.dataset.sort === s));
+    renderFeed();
+  }
+  function filterReports() {
+    searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+    document.getElementById('search-clear').style.display = searchQuery ? 'inline-flex' : 'none';
+    renderFeed();
+  }
+  function clearSearch() {
+    document.getElementById('search-input').value = '';
+    searchQuery = '';
+    document.getElementById('search-clear').style.display = 'none';
+    renderFeed();
+  }
+  function resetFilters() {
+    setFilter('all'); setSort('newest'); clearSearch();
+  }
+
+  /* ── Main render ── */
+  function renderFeed() {
+    let reports = getAllReports();
+
+    // Search
+    if (searchQuery) {
+      reports = reports.filter(r =>
+        r.content.toLowerCase().includes(searchQuery) ||
+        (r.detail && r.detail.toLowerCase().includes(searchQuery))
+      );
+    }
+
+    // Filter
+    if (activeFilter === 'danger')   reports = reports.filter(r => r.level === 'danger');
+    else if (activeFilter === 'warn')reports = reports.filter(r => r.level === 'warn');
+    else if (activeFilter === 'url') reports = reports.filter(r => r.type === 'url');
+    else if (activeFilter === 'sms') reports = reports.filter(r => r.type === 'sms');
+    else if (activeFilter === 'email')reports = reports.filter(r => r.type === 'email');
+    else if (activeFilter === 'call') reports = reports.filter(r => r.type === 'call');
+    else if (activeFilter === 'verified') reports = reports.filter(r => r.verified);
+
+    // Sort
+    if (activeSort === 'votes') reports.sort((a,b) => (b.votes||0) - (a.votes||0));
+    else if (activeSort === 'score') reports.sort((a,b) => (b.score||0) - (a.score||0));
+    else reports.sort((a,b) => b.timestamp - a.timestamp);
+
+    const list   = document.getElementById('feed-list');
+    const empty  = document.getElementById('empty-feed');
+    const count  = document.getElementById('results-count');
+
+    if (reports.length === 0) {
+      list.innerHTML = '';
+      empty.classList.remove('hidden');
+      count.textContent = '0 reports found';
+      return;
+    }
+    empty.classList.add('hidden');
+    count.textContent = reports.length + ' report' + (reports.length !== 1 ? 's' : '') + ' found';
+
+    list.innerHTML = reports.map(r => buildCard(r)).join('');
+  }
+
+  /* ── Build a report card ── */
+  function buildCard(r) {
+    const levelCls  = r.level === 'danger' ? 'card-danger' : r.level === 'warn' ? 'card-warn' : 'card-safe';
+    const levelTxt  = levelMap[r.level] || 'Unknown';
+    const levelBadge= r.level === 'danger' ? 'badge-danger' : r.level === 'warn' ? 'badge-warn' : 'badge-safe';
+    const scoreBar  = r.score ? `<div class="score-bar-wrap"><div class="score-bar" style="width:${r.score}%;background:${r.level==='danger'?'#dc2626':r.level==='warn'?'#d97706':'#16a34a'}"></div></div>` : '';
+
+    const contentShort = r.content.length > 120 ? r.content.substring(0,120)+'…' : r.content;
+    const isNew = (Date.now() - r.timestamp) < 1000 * 60 * 30; // within 30 min
+
+    return `
+    <div class="report-card ${levelCls}" id="card-${r.id}">
+      <div class="report-card-top">
+        <div class="report-meta-left">
+          <span class="type-badge ${typeColor[r.type] || 'type-other'}">${typeMap[r.type] || '📋 Other'}</span>
+          ${r.verified ? '<span class="verified-badge">✅ Verified</span>' : ''}
+          ${isNew ? '<span class="new-badge">🆕 New</span>' : ''}
+        </div>
+        <div class="report-meta-right">
+          <span class="risk-score-chip ${levelBadge}">⚠️ ${r.score || '?'}/100</span>
+          <span class="time-ago">${timeAgo(r.timestamp)}</span>
+        </div>
+      </div>
+
+      <div class="report-content-text">${escapeHtml(contentShort)}</div>
+
+      ${r.detail ? `<div class="report-detail-text">💬 ${escapeHtml(r.detail)}</div>` : ''}
+
+      ${scoreBar}
+
+      <div class="report-card-bottom">
+        <div class="report-card-left">
+          <span class="risk-level-pill ${levelBadge}">${levelTxt}</span>
+          <span class="reporter-tag">by ${r.reportedBy || 'anonymous'}</span>
+        </div>
+        <div class="report-card-right">
+          <button class="vote-btn" onclick="handleVote('${r.id}', this)" title="I've seen this too!">
+            🔺 <span class="vote-count">${r.votes || 0}</span>
+          </button>
+          <button class="copy-link-btn" onclick="copyContent('${escapeAttr(r.content)}')" title="Copy content">📋</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* ── Vote ── */
+  function handleVote(id, btn) {
+    const voted = JSON.parse(localStorage.getItem('cg_voted') || '[]');
+    if (voted.includes(id)) { showToast('⚠️ You already upvoted this report.'); return; }
+    const newCount = upvoteReport(id);
+    btn.querySelector('.vote-count').textContent = newCount;
+    btn.classList.add('voted');
+    voted.push(id);
+    localStorage.setItem('cg_voted', JSON.stringify(voted));
+    renderStats();
+    showToast('🔺 Upvoted! Thanks for confirming this threat.');
+  }
+
+  /* ── Submit community report ── */
+  function submitCommunityReport() {
+    const type    = document.getElementById('rpt-type').value;
+    const content = document.getElementById('rpt-content').value.trim();
+    const detail  = document.getElementById('rpt-detail').value.trim();
+
+    if (!content) { showToast('⚠️ Please enter the suspicious content first.'); return; }
+
+    const r = createReport({ type, content, detail, score: 0, level: 'warn' });
+    addReport(r);
+
+    document.getElementById('rpt-content').value = '';
+    document.getElementById('rpt-detail').value  = '';
+
+    renderFeed();
+    renderStats();
+    renderTopReporters();
+    showToast('✅ Report submitted! It\'s now visible to all users.');
+  }
+
+  /* ── Top reporters ── */
+  function renderTopReporters() {
+    const all = getAllReports();
+    const counts = {};
+    all.forEach(r => { counts[r.reportedBy] = (counts[r.reportedBy] || 0) + 1; });
+    const sorted = Object.entries(counts).sort((a,b) => b[1]-a[1]).slice(0,5);
+    const medals = ['🥇','🥈','🥉','4️⃣','5️⃣'];
+    document.getElementById('top-reporters').innerHTML = sorted.map(([name, cnt], i) =>
+      `<div class="top-reporter-row">
+        <span class="medal">${medals[i]}</span>
+        <span class="reporter-name">${name}</span>
+        <span class="reporter-count">${cnt} report${cnt>1?'s':''}</span>
+      </div>`
+    ).join('');
+  }
+
+  /* ── Helpers ── */
+  function copyContent(text) {
+    navigator.clipboard.writeText(text);
+    showToast('📋 Copied to clipboard!');
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function escapeAttr(s) {
+    return String(s).replace(/'/g,"\\'").replace(/\n/g,' ');
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._toastT);
+    window._toastT = setTimeout(() => t.classList.add('hidden'), 3500);
+  }
+</script>
+</body>
+</html>

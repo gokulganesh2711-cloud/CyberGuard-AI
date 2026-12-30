@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam Message Detection — CyberGuard AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="detect-page.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="scam-page">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" class="back-btn">← Back</a>
+    <div class="nav-divider"></div>
+    <div class="brand-icon">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3L5 10.5v11C5 32.2 12.6 41.3 22 44c9.4-2.7 17-11.8 17-22.5v-11L22 3z" fill="url(#sg3)"/>
+        <path d="M15 22l5 5 9-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="sg3" x1="5" y1="3" x2="39" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6366f1"/><stop offset="0.5" stop-color="#3b82f6"/><stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand-name-wrap">
+      <span class="brand-text">CyberGuard</span>
+      <span class="brand-ai-pill">AI</span>
+    </div>
+  </div>
+  <div class="nav-center-tag scam-tag">💬 Scam Message Detection</div>
+  <div class="nav-right">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      Engine Active
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="detect-hero scam-hero">
+  <div class="detect-hero-bg scam-hero-bg"></div>
+  <div class="detect-hero-content">
+    <div class="detect-page-icon scam-page-icon">💬</div>
+    <h1 class="detect-page-title">Scam Message <span class="scam-gradient">Detection</span></h1>
+    <p class="detect-page-sub">Paste any SMS, email, or chat message below and get a detailed scam analysis — urgency tactics, impersonation, financial lures, and more.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="detect-main">
+  <div class="container">
+
+    <!-- INPUT CARD -->
+    <div class="input-card scam-input-card" id="input-section">
+      <div class="input-card-header">
+        <div>
+          <h2>Paste Message or Email Content</h2>
+          <p>Works on SMS, WhatsApp, email body, chat messages, or any suspicious text</p>
+        </div>
+        <div class="input-tip scam-tip-badge">🔍 Full text analysis</div>
+      </div>
+
+      <!-- Type toggle -->
+      <div class="msg-type-toggle">
+        <button class="type-btn active" id="t-sms"   onclick="setType('sms')">📱 SMS</button>
+        <button class="type-btn" id="t-email" onclick="setType('email')">📧 Email</button>
+        <button class="type-btn" id="t-chat"  onclick="setType('chat')">💬 Chat</button>
+        <button class="type-btn" id="t-other" onclick="setType('other')">📋 Other</button>
+      </div>
+
+      <div class="scam-textarea-wrap">
+        <textarea
+          id="scam-input"
+          class="scam-main-input"
+          placeholder="Paste the suspicious message content here...&#10;&#10;e.g. &quot;URGENT: Your account has been suspended. Verify your details at bit.ly/verify or face legal action within 24 hours.&quot;"
+          rows="9"
+          oninput="updateScamCharCount()"
+          onkeydown="handleEnterScam(event)"
+        ></textarea>
+        <div class="scam-textarea-footer">
+          <span class="char-counter" id="scam-char-counter">0 characters · 0 words</span>
+          <span class="input-hint">Ctrl+Enter to analyze</span>
+        </div>
+      </div>
+
+      <!-- Sample messages -->
+      <div class="sample-row">
+        <span class="sample-label">Try an example:</span>
+        <button class="sample-btn safe-sample" onclick="fillScamSample('safe')">✅ Legitimate Message</button>
+        <button class="sample-btn warn-sample" onclick="fillScamSample('scam')">🚨 Scam SMS</button>
+        <button class="sample-btn warn-sample" onclick="fillScamSample('phish')">🎣 Phishing Email</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-clear" onclick="clearScamAll()">✕ Clear</button>
+        <button class="btn-analyze-main scam-analyze-btn" id="scam-analyze-btn" onclick="startScamAnalysis()">
+          <span class="btn-icon-wrap">🔍</span>
+          Analyze Message
+        </button>
+      </div>
+    </div>
+
+    <!-- ANALYZING OVERLAY -->
+    <div class="analyzing-card hidden" id="analyzing-card">
+      <div class="ai-rings scam-rings">
+        <div class="ring r1 scam-r1"></div>
+        <div class="ring r2 scam-r2"></div>
+        <div class="ring r3 scam-r3"></div>
+        <div class="ring-center">💬</div>
+      </div>
+      <h3>Analyzing Message…</h3>
+      <div class="progress-steps">
+        <div class="prog-step active" id="s1"><span class="ps-dot"></span> Tokenizing and parsing text</div>
+        <div class="prog-step" id="s2"><span class="ps-dot"></span> Detecting urgency &amp; fear tactics</div>
+        <div class="prog-step" id="s3"><span class="ps-dot"></span> Identifying impersonation patterns</div>
+        <div class="prog-step" id="s4"><span class="ps-dot"></span> Generating threat report</div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar scam-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- RESULT SECTION -->
+    <div class="result-section hidden" id="result-section">
+
+      <!-- Verdict Banner -->
+      <div class="verdict-banner" id="verdict-banner">
+        <div class="verdict-left">
+          <div class="verdict-emoji" id="verdict-emoji">🚨</div>
+          <div>
+            <div class="verdict-title" id="verdict-title">High Risk / Scam</div>
+            <div class="verdict-sub" id="verdict-sub">Message Analysis Complete</div>
+          </div>
+        </div>
+        <div class="verdict-right">
+          <div class="big-score" id="big-score">0<span>/100</span></div>
+          <div class="risk-pill" id="risk-pill">Risk Score</div>
+        </div>
+      </div>
+
+      <!-- Message preview -->
+      <div class="analyzed-url-box" id="msg-preview-box">
+        <span class="analyzed-label" id="msg-type-label">📱 SMS Analyzed:</span>
+        <span class="analyzed-url-text" id="analyzed-msg-text"></span>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card gauge-card">
+          <div class="chart-card-title">Risk Score</div>
+          <div class="gauge-container">
+            <canvas id="gaugeChart" width="200" height="200"></canvas>
+            <div class="gauge-overlay">
+              <div class="gauge-num" id="gauge-num">0</div>
+              <div class="gauge-lbl">/ 100</div>
+            </div>
+          </div>
+          <div class="classification-badge" id="classification-badge">—</div>
+        </div>
+
+        <div class="chart-card bar-card">
+          <div class="chart-card-title">Threat Factor Breakdown</div>
+          <canvas id="barChart" style="max-height:260px"></canvas>
+        </div>
+
+        <div class="chart-card radar-card">
+          <div class="chart-card-title">Scam Pattern Radar</div>
+          <canvas id="radarChart" width="240" height="240"></canvas>
+        </div>
+      </div>
+
+      <!-- NLP Signal Tags -->
+      <div class="nlp-tags-card" id="nlp-tags-card">
+        <div class="nlp-tags-title">🏷️ NLP Signals Detected</div>
+        <div class="nlp-tags-wrap" id="nlp-tags-wrap"></div>
+      </div>
+
+      <!-- Detail Row -->
+      <div class="detail-row">
+        <div class="detail-card danger-detail" id="danger-card">
+          <div class="detail-card-title"><span>🚨</span> Red Flags Identified</div>
+          <ul class="detail-list danger-list" id="danger-list"></ul>
+        </div>
+        <div class="detail-card safe-detail" id="safe-detail-card">
+          <div class="detail-card-title"><span>✅</span> Legitimate Signals Found</div>
+          <ul class="detail-list safe-list" id="safe-list"></ul>
+        </div>
+      </div>
+
+      <!-- Message Statistics -->
+      <div class="msg-stats-card">
+        <div class="msg-stat-title">📊 Message Statistics</div>
+        <div class="msg-stats-grid" id="msg-stats-grid"></div>
+      </div>
+
+      <!-- Recommendation -->
+      <div class="rec-card" id="rec-card">
+        <div class="rec-icon" id="rec-icon">⚠️</div>
+        <div class="rec-body">
+          <div class="rec-title">Our Recommendation</div>
+          <div class="rec-text" id="rec-text"></div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-row">
+        <button class="action-btn report-btn" onclick="reportScamToComm()">🚩 Report to Community</button>
+        <button class="action-btn copy-btn"   onclick="copyScamReport()">📋 Copy Report</button>
+        <a href="community.html" class="action-btn comm-feed-btn">👥 View Community Feed</a>
+        <button class="action-btn reanalyze-btn" onclick="clearScamAll()">🔄 Analyze Another</button>
+      </div>
+
+    </div><!-- /result-section -->
+  </div>
+</main>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="reportStore.js"></script>
+<script src="engine.js"></script>
+<script>
+  const PAGE_TYPE = 'scam';
+  let currentType = 'sms';
+  const typeLabels = { sms:'📱 SMS', email:'📧 Email', chat:'💬 Chat', other:'📋 Message' };
+
+  const samples = {
+    safe: `Hi! Just a reminder that your appointment is confirmed for tomorrow at 10am at City Clinic. Please bring your insurance card. Reply CONFIRM to acknowledge. Thank you!`,
+    scam: `URGENT: Your bank account has been SUSPENDED due to suspicious activity. Verify your details immediately at bit.ly/bank-verify or your account will be permanently closed within 24 hours. Call 1-800-555-SCAM.`,
+    phish: `Dear Valued Customer,\n\nWe have detected unauthorized access to your PayPal account. Your account has been limited.\n\nKindly verify your banking details immediately by clicking the link below to avoid suspension:\nhttp://paypa1-secure-verify.xyz/login\n\nProvide your credit card number, CVV and social security number to confirm your identity.\n\nFailure to respond within 48 hours will result in legal action.\n\nPayPal Security Team`
+  };
+
+  function setType(t) {
+    currentType = t;
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('t-' + t).classList.add('active');
+    const ph = { sms:'Paste the suspicious SMS content here…', email:'Paste the suspicious email body here…', chat:'Paste the suspicious chat message here…', other:'Paste the suspicious content here…' };
+    document.getElementById('scam-input').placeholder = ph[t];
+  }
+  function updateScamCharCount() {
+    const v = document.getElementById('scam-input').value;
+    const words = v.trim() ? v.trim().split(/\s+/).length : 0;
+    document.getElementById('scam-char-counter').textContent = v.length + ' characters · ' + words + ' words';
+  }
+  function handleEnterScam(e) {
+    if (e.ctrlKey && e.key === 'Enter') startScamAnalysis();
+  }
+  function fillScamSample(key) {
+    document.getElementById('scam-input').value = samples[key];
+    updateScamCharCount();
+  }
+  function clearScamAll() {
+    document.getElementById('scam-input').value = '';
+    updateScamCharCount();
+    document.getElementById('result-section').classList.add('hidden');
+    document.getElementById('analyzing-card').classList.add('hidden');
+    document.getElementById('input-section').classList.remove('hidden');
+    destroyAllCharts();
+  }
+
+  function startScamAnalysis() {
+    const text = document.getElementById('scam-input').value.trim();
+    if (!text) { showToast('⚠️ Please paste a message first.'); return; }
+
+    document.getElementById('input-section').classList.add('hidden');
+    document.getElementById('result-section').classList.add('hidden');
+    document.getElementById('analyzing-card').classList.remove('hidden');
+
+    const steps = ['s1','s2','s3','s4'];
+    const bar   = document.getElementById('progress-bar');
+    let i = 0;
+
+    const iv = setInterval(() => {
+      if (i > 0) document.getElementById(steps[i-1]).className = 'prog-step done';
+      if (i < steps.length) {
+        document.getElementById(steps[i]).className = 'prog-step active';
+        bar.style.width = ((i+1)/steps.length*100) + '%';
+        i++;
+      } else {
+        clearInterval(iv);
+        const result = analyzeScamMessage(text);
+        setTimeout(() => {
+          document.getElementById('analyzing-card').classList.add('hidden');
+          renderScamResult(result, text);
+        }, 400);
+      }
+    }, 600);
+  }
+
+  function renderScamResult(result, text) {
+    const { score, reasons, safeIndicators, factors } = result;
+    const section = document.getElementById('result-section');
+
+    let level, cls, emoji, rec, recIcon;
+    if (score >= 60) {
+      level = 'High Risk / Scam'; cls = 'danger'; emoji = '🚨';
+      rec = 'This message is almost certainly a scam. Do NOT click any links, call any numbers, or provide any personal information. Block the sender and report immediately.';
+      recIcon = '🚫';
+    } else if (score >= 30) {
+      level = 'Suspicious'; cls = 'warn'; emoji = '⚠️';
+      rec = 'This message shows suspicious patterns. Be very cautious. Verify the sender\'s identity through official channels before taking any action.';
+      recIcon = '⚠️';
+    } else {
+      level = 'Likely Legitimate'; cls = 'safe'; emoji = '✅';
+      rec = 'This message appears to be legitimate. No significant scam indicators were found. However, always stay alert and verify if unexpected.';
+      recIcon = '✅';
+    }
+
+    // Banner
+    document.getElementById('verdict-banner').className = 'verdict-banner banner-' + cls;
+    document.getElementById('verdict-emoji').textContent = emoji;
+    document.getElementById('verdict-title').textContent = level;
+    document.getElementById('verdict-sub').textContent   = typeLabels[currentType] + ' Analysis Complete · Score: ' + score + '/100';
+    document.getElementById('big-score').innerHTML       = score + '<span>/100</span>';
+    document.getElementById('risk-pill').textContent     = level;
+    document.getElementById('risk-pill').className       = 'risk-pill pill-' + cls;
+    document.getElementById('gauge-num').textContent     = score;
+
+    // Preview
+    document.getElementById('msg-type-label').textContent    = typeLabels[currentType] + ' Analyzed:';
+    document.getElementById('analyzed-msg-text').textContent = text.length > 120 ? text.substring(0,120)+'…' : text;
+
+    // Classification badge
+    const cb = document.getElementById('classification-badge');
+    cb.textContent = level; cb.className = 'classification-badge badge-' + cls;
+
+    // Gauge
+    destroyChart('gaugeChart');
+    const gc = cls === 'danger' ? '#dc2626' : cls === 'warn' ? '#d97706' : '#16a34a';
+    charts['gaugeChart'] = new Chart(document.getElementById('gaugeChart'), {
+      type: 'doughnut',
+      data: { datasets: [{ data:[score,100-score], backgroundColor:[gc,'rgba(0,0,0,0.06)'], borderWidth:0, circumference:270, rotation:225 }] },
+      options: { responsive:false, cutout:'74%', animation:{duration:900}, plugins:{legend:{display:false},tooltip:{enabled:false}} }
+    });
+
+    // Bar
+    destroyChart('barChart');
+    const fl = Object.keys(factors), fv = Object.values(factors);
+    const bc = fv.map(v => v>=65?'rgba(220,38,38,0.8)':v>=35?'rgba(217,119,6,0.8)':'rgba(22,163,74,0.8)');
+    charts['barChart'] = new Chart(document.getElementById('barChart'), {
+      type:'bar',
+      data:{ labels:fl, datasets:[{ data:fv, backgroundColor:bc, borderRadius:7, borderSkipped:false }] },
+      options:{
+        responsive:true, indexAxis:'y',
+        scales:{
+          x:{min:0,max:100,grid:{color:'rgba(0,0,0,0.05)'},ticks:{color:'#64748b',font:{size:11}}},
+          y:{grid:{display:false},ticks:{color:'#334155',font:{size:11}}}
+        },
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Risk: '+c.parsed.x+'/100'}}}
+      }
+    });
+
+    // Radar
+    destroyChart('radarChart');
+    const rLabels = ['Urgency','Financial Lure','Impersonation','Data Harvesting','Embedded Links','Fear Tactics'];
+    const rData = rLabels.map(l => factors[l] ?? Math.floor(Math.random()*15+5));
+    charts['radarChart'] = new Chart(document.getElementById('radarChart'), {
+      type:'radar',
+      data:{ labels:rLabels, datasets:[{ data:rData, fill:true, backgroundColor:cls==='danger'?'rgba(220,38,38,0.12)':cls==='warn'?'rgba(217,119,6,0.12)':'rgba(22,163,74,0.12)', borderColor:gc, pointBackgroundColor:gc, pointRadius:4, borderWidth:2 }] },
+      options:{
+        responsive:false,
+        scales:{r:{min:0,max:100,grid:{color:'rgba(0,0,0,0.07)'},angleLines:{color:'rgba(0,0,0,0.07)'},ticks:{display:false},pointLabels:{color:'#334155',font:{size:10}}}},
+        plugins:{legend:{display:false}}
+      }
+    });
+
+    // NLP Signal tags
+    const tagWrap = document.getElementById('nlp-tags-wrap');
+    tagWrap.innerHTML = '';
+    const tagDefs = [
+      { key:'Urgency',        icon:'⏰', label:'Urgency Tactics'      },
+      { key:'Financial Lure', icon:'💰', label:'Financial Lure'       },
+      { key:'Impersonation',  icon:'🎭', label:'Impersonation'        },
+      { key:'Data Harvesting',icon:'🕵️', label:'Data Harvesting'      },
+      { key:'Embedded Links', icon:'🔗', label:'Suspicious Links'     },
+      { key:'Fear Tactics',   icon:'😰', label:'Fear/Threat Tactics'  },
+    ];
+    tagDefs.forEach(t => {
+      const v = factors[t.key] ?? 0;
+      const tc = v >= 65 ? 'tag-danger' : v >= 35 ? 'tag-warn' : 'tag-safe';
+      tagWrap.innerHTML += `<div class="nlp-tag ${tc}"><span>${t.icon}</span><span>${t.label}</span><span class="tag-score">${v}</span></div>`;
+    });
+
+    // Danger / safe lists
+    const dl = document.getElementById('danger-list');
+    dl.innerHTML = '';
+    reasons.forEach(r => { dl.innerHTML += `<li><span class="li-icon">${r.icon}</span><div class="li-body"><strong>${r.text}</strong></div></li>`; });
+    document.getElementById('danger-card').classList.toggle('hidden', reasons.length === 0);
+
+    const sl = document.getElementById('safe-list');
+    sl.innerHTML = '';
+    safeIndicators.forEach(s => { sl.innerHTML += `<li><span class="li-icon">✅</span><div class="li-body">${s}</div></li>`; });
+    document.getElementById('safe-detail-card').classList.toggle('hidden', safeIndicators.length === 0);
+
+    // Message stats
+    const words = text.trim().split(/\s+/).length;
+    const links = (text.match(/https?:\/\/\S+/g) || []).length;
+    const excl  = (text.match(/!/g) || []).length;
+    const caps  = text.replace(/[^A-Z]/g,'').length;
+    const statsEl = document.getElementById('msg-stats-grid');
+    statsEl.innerHTML = `
+      <div class="msg-stat"><div class="ms-val">${text.length}</div><div class="ms-lbl">Characters</div></div>
+      <div class="msg-stat"><div class="ms-val">${words}</div><div class="ms-lbl">Words</div></div>
+      <div class="msg-stat"><div class="ms-val">${links}</div><div class="ms-lbl">Links Found</div></div>
+      <div class="msg-stat"><div class="ms-val">${excl}</div><div class="ms-lbl">Exclamations (!)</div></div>
+      <div class="msg-stat"><div class="ms-val">${caps}</div><div class="ms-lbl">Capital Letters</div></div>
+      <div class="msg-stat"><div class="ms-val">${score}</div><div class="ms-lbl">Risk Score</div></div>`;
+
+    // Recommendation
+    document.getElementById('rec-icon').textContent = recIcon;
+    document.getElementById('rec-text').textContent  = rec;
+    document.getElementById('rec-card').className    = 'rec-card rec-' + cls;
+
+    section.classList.remove('hidden');
+    section.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  function reportScamToComm() {
+    const text  = document.getElementById('scam-input').value.trim();
+    const score = parseInt(document.getElementById('gauge-num').textContent) || 0;
+    const level = score >= 60 ? 'danger' : score >= 30 ? 'warn' : 'safe';
+    const r = createReport({ type: currentType, content: text, detail: 'Reported from Scam Detection page', score, level });
+    addReport(r);
+    showToast('🚩 Message reported to community! Redirecting to feed…');
+    setTimeout(() => { window.location.href = 'community.html'; }, 1800);
+  }
+  function copyScamReport() {
+    const score = document.getElementById('gauge-num').textContent;
+    const level = document.getElementById('verdict-title').textContent;
+    const msg   = document.getElementById('analyzed-msg-text').textContent;
+    navigator.clipboard.writeText(`CyberGuard AI — Scam Report\nType: ${typeLabels[currentType]}\nContent: ${msg}\nClassification: ${level}\nRisk Score: ${score}/100`);
+    showToast('📋 Report copied to clipboard!');
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    setTimeout(() => t.classList.add('hidden'), 3500);
+  }
+</script>
+</body>
+</html>
